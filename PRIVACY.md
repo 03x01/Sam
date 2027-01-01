@@ -1,6 +1,6 @@
 # Sam Privacy Policy
 
-Last updated: 31 December 2026
+Last updated: 1 January 2027
 
 This policy covers Sam, a Discord bot. It explains what Sam collects, why, who can see it, how long it is kept and how to have it deleted.
 
@@ -9,7 +9,7 @@ Sam is run by its developer, [03x01](https://github.com/03x01) on GitHub ("we" b
 ## The short version
 
 - Sam reads messages so its features can work. It does not save your ordinary chat messages in its database.
-- Sam does save activity totals, such as how many messages you send per day in public channels, and nickname changes.
+- Sam does save activity totals, such as how many messages you send per day in public channels, and changes to your username, display name and nicknames.
 - Everything else is saved because you or a server's staff used a feature that needs it.
 - We don't sell your data, show ads or use your data to train AI models.
 - You can ask us to delete your data at any time.
@@ -33,9 +33,12 @@ Sam is run by its developer, [03x01](https://github.com/03x01) on GitHub ("we" b
 | Activity totals | Your user ID with daily message counts, voice time and screen share time for each public channel. Private channels are not counted. |
 | Interaction totals | How often two members reply to each other or share a voice channel each day, and replies that got more reactions than the original message. |
 | Nickname history | Up to 20 of your previous nicknames or display names per server, with the time of each change. Previous server names are kept the same way. |
+| Username history | Your user ID with up to 20 of your previous usernames and 20 previous display names, and the time of each change. These belong to your account, so they are kept once and not per server. Recording started on 1 January 2027. |
 | Usage counts | How often each command and server emoji is used in a server. These are not linked to you. |
 
-A member with Manage Server can pause activity and nickname tracking with `/stats config`. Pausing does not delete earlier records.
+You can turn off name tracking for yourself with `/names tracking`, which also deletes your recorded names in every server.
+
+A member with Manage Server can pause activity and nickname tracking in their server with `/stats config`. Pausing does not delete earlier records. Username changes are still recorded if you share another server with Sam that has not paused tracking.
 
 ### When you use a feature
 
@@ -51,6 +54,7 @@ A member with Manage Server can pause activity and nickname tracking with `/stat
 | Confessions | Your user ID, the channel, the message ID and the time. See the note below. |
 | Giveaways | The user IDs of people who entered |
 | Kiss and vape games | User IDs and totals. Kiss totals count across all servers. |
+| Marriage game | Both user IDs and the date, once the other person accepts. It counts across all servers. Couples from an earlier version of Sam were carried over without a date. |
 | Avatar sharing | Your user ID and your sharing choice |
 | Staff updates | For server owners, administrators and moderators: user ID, whether an announcement was delivered or read, and whether you want DMs |
 
@@ -64,6 +68,7 @@ Sam saves server settings, such as the prefix, channel and role IDs, welcome mes
 - **Confession blocks:** the user ID and how long the block lasts.
 - **Starboard and clownboard:** message IDs. Sam reposts popular public messages in a channel that staff choose.
 - **Embeds:** the content and the user ID of the staff member who posted it.
+- **Locked channels:** the channel's previous permissions, so unlocking can restore them.
 - **Invite permission:** the server owner's user ID, if they let Sam create invites for its developer.
 - **Suggestions:** the message ID and status. The suggestion is posted in the server with your name.
 - **Avatar feeds:** the channel to post in. Sam posts new profile pictures of members there. It keeps no gallery of its own.
@@ -79,8 +84,8 @@ Only to run Sam's features, prevent abuse, fix errors and answer support request
 
 ## Who can see it
 
-- **Members of your server** can see what a feature shows, such as activity statistics, nickname history, birthdays, time zones, levels and away statuses.
-- **Members of other servers with Sam** can see things that are not tied to one server: your time zone, Last.fm profile and kiss totals. Your new avatars are only shared to servers you aren't in if you choose `/pfp share on`.
+- **Members of your server** can see what a feature shows, such as activity statistics, name history, birthdays, time zones, levels and away statuses.
+- **Members of other servers with Sam** can see things that are not tied to one server: your time zone, Last.fm profile, kiss totals, marriage, and previous usernames and display names. They need to share a server with both you and Sam to look up your names. Your new avatars are only shared to servers you aren't in if you choose `/pfp share on`.
 - **Server staff** can see and manage the features they set up.
 - **Sam's developer** can access the database to run the bot, and can see the servers Sam is in, including their names, IDs and member counts.
 
@@ -96,6 +101,10 @@ Some commands send information to another service to get a result. Sam does not 
 | Translation | Google Translate, or [MyMemory](https://mymemory.translated.net/) as a backup | The text you want translated |
 | Image search | Bing Images, or Google Images through [SerpApi](https://serpapi.com/) | Your search words |
 | Pinterest pictures | Pinterest and Bing | The style or search words |
+| Hugs and other actions | [nekos.life](https://nekos.life/) and [OtakuGIFs](https://otakugifs.xyz/) | The type of action |
+| Animal pictures | [TheCatAPI](https://thecatapi.com/), [TheDogAPI](https://thedogapi.com/) and nekos.life | Nothing about you |
+| Verses | [bible-api.com](https://bible-api.com/) and [Al Quran Cloud](https://alquran.cloud/) | The verse you ask for |
+| Profile lookup | Roblox or GitHub | The username you enter |
 | Last.fm | [Last.fm](https://www.last.fm/legal/privacy) and a [public Last.fm lookup service](https://lastfm-last-played.biancarosa.com.br/) | Your Last.fm username |
 
 Each service handles what it receives under its own privacy policy. Please don't put private information in these commands.
@@ -107,7 +116,7 @@ Everything Sam posts, and every DM it sends, also goes through Discord.
 - **Snipe:** five minutes.
 - **One-time reminders:** until they are delivered or you remove them.
 - **Away status:** until your next message in that server. The 10 most recent links to messages that mentioned you stay.
-- **Nickname history:** the 20 most recent changes.
+- **Name history:** the 20 most recent changes of each kind, or until you clear it or turn tracking off.
 - **Error logs:** limited in size, with old entries overwritten. They hold an error code, the command name and sometimes a server or channel ID, not your messages.
 - **Everything else:** until you, server staff or we delete it. Activity totals do not expire on their own.
 
@@ -122,6 +131,9 @@ These work as slash commands:
 | To do this | Use |
 | --- | --- |
 | Clear your nickname history in a server | `/names clear` |
+| Clear your username and display name history | `/names clear` with `username` |
+| Delete all your recorded names and stop recording them | `/names tracking` set to off |
+| End a marriage and delete its record | `/marriage divorce` |
 | Remove your time zone | `/timezone set off` |
 | Remove a highlight word | `/highlight remove` |
 | Remove a reminder | `/remind remove` |
