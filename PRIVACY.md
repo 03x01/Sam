@@ -1,6 +1,6 @@
 # Sam Privacy Policy
 
-Last updated: 1 January 2027
+Last updated: 2 January 2027
 
 This policy covers Sam, a Discord bot. It explains what Sam collects, why, who can see it, how long it is kept and how to have it deleted.
 
@@ -105,6 +105,7 @@ Some commands send information to another service to get a result. Sam does not 
 | Animal pictures | [TheCatAPI](https://thecatapi.com/), [TheDogAPI](https://thedogapi.com/) and nekos.life | Nothing about you |
 | Verses | [bible-api.com](https://bible-api.com/) and [Al Quran Cloud](https://alquran.cloud/) | The verse you ask for |
 | Profile lookup | Roblox or GitHub | The username you enter |
+| Movie lookup | [IMDb](https://www.imdb.com/privacy) and Cinemeta, a movie database by [Stremio](https://www.stremio.com/) | The movie name or IMDb ID you enter. With the slash command, the name is also sent while you type so Sam can suggest movies |
 | Last.fm | [Last.fm](https://www.last.fm/legal/privacy) and a [public Last.fm lookup service](https://lastfm-last-played.biancarosa.com.br/) | Your Last.fm username |
 
 Each service handles what it receives under its own privacy policy. Please don't put private information in these commands.
